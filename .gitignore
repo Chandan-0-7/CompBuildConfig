@@ -1,0 +1,15 @@
+.gradle/
+build/
+target/
+.kotlin/
+.idea/
+.DS_Store
+local.properties
+.env
+.env.*
+*.hprof
+*.jks
+*.keystore
+*.p12
+*.pem
+*.asc

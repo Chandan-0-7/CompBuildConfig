@@ -1,0 +1,4 @@
+[package]
+name = "comp-build-config"
+version = "1.0.0"
+edition = "2021"

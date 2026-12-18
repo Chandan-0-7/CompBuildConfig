@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>CompBuildConfig API</title>
+<style>body{max-width:48rem;margin:3rem auto;font:17px/1.55 system-ui;padding:1rem}code,pre{background:#edf3f7}pre{padding:1em;overflow:auto}</style>
+<h1>CompBuildConfig</h1>
+<p>Apply <code>com.noobcoder.compbuildconfig</code> alongside the Kotlin Multiplatform Gradle plugin. Generation runs on the build host and requires Cargo.</p>
+<pre>compBuildConfig {
+    packageName = "example.config"
+    string("APP_NAME", "Example")
+    int("VERSION_CODE", 1)
+}</pre>
+<h2>CompBuildConfigExtension</h2>
+<p>Set <code>packageName</code> and optionally <code>className</code> (default CompBuildConfig). Read generated constants in commonMain with <code>example.config.CompBuildConfig.APP_NAME</code>.</p>
+<h2>Fields</h2>
+<p>Use string, boolean, int, long, float or double with a field name and a matching Kotlin value. The generic method is <code>buildConfigField(type: String, name: String, value: Any)</code>. Generated values are public. Keep credentials out of these fields.</p>
+<h2>Android application bridge</h2>
+<p>Apply the plugin in the Android application and set <code>sharedModule = ":composeApp"</code> for a separate KMP module. Import <code>com.noobcoder.compbuildconfig.compBuildConfigField</code> for Android defaultConfig, product flavors, build types and application variants. A variant overrides build type, flavor and default values in that order.</p>
+<p>Build one Android variant per invocation. For Xcode set APP_NAME and APP_ENV to match a variant. See the included README for samples and limitations.</p></html>
